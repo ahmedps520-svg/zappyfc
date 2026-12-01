@@ -23,10 +23,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS applications_one_pending
   ON applications (lower(tiktok)) WHERE status = 'pending';
 CREATE INDEX IF NOT EXISTS applications_created ON applications (created_at);
 
--- emails allowed into Admin HQ (not exposed through the API: RLS on, no policies)
+-- ForgeBase Auth users allowed into Admin HQ (not exposed through the API: RLS on, no policies)
 CREATE TABLE IF NOT EXISTS admins (
-  email TEXT PRIMARY KEY COLLATE NOCASE,
-  name  TEXT NOT NULL
+  user_id TEXT PRIMARY KEY,   -- the user's id from Auth → Users
+  name    TEXT NOT NULL
 );
 
 -- ---------------------------------------------------------------------------
@@ -34,12 +34,12 @@ CREATE TABLE IF NOT EXISTS admins (
 --   RLS ON for applications and admins (admins has no policies → unreachable via API)
 --   applications policies:
 --     insert  [anon, authenticated]  check: status = 'pending' AND note = '' AND decided_by IS NULL AND decided_at IS NULL
---     select  [authenticated]        using: EXISTS (SELECT 1 FROM admins WHERE admins.email = auth.email())
+--     select  [authenticated]        using: EXISTS (SELECT 1 FROM admins WHERE admins.user_id = auth.uid())
 --     update  [authenticated]        using + check: same admin expression
 --     delete  [authenticated]        using: same admin expression
 --   realtime ON for applications
---   project settings: production mode, CORS = https://zappyfc.online, https://www.zappyfc.online, http://localhost:8765
+--   project settings: production mode, CORS = https://zappyfc.online, https://www.zappyfc.online, https://ahmedps520-svg.github.io, http://localhost:8765
 --                     auth sign-ups OFF, magic links OFF, min password length 10
 --
--- Add an admin (the person also needs a ForgeBase Auth user with the same email):
---   INSERT INTO admins (email, name) VALUES ('someone@example.com', 'Their name');
+-- Add an admin: create their user in Auth → Users, copy its id, then
+--   INSERT INTO admins (user_id, name) VALUES ('<user id>', 'Their name');

@@ -20,17 +20,19 @@ The site is connected to the ForgeBase project **Zappy FC** (`cqjaqhvwolwpzvmsdb
 Never put the `service_role` key in the site.
 
 - Table `applications` ([`forgebase/schema.sql`](forgebase/schema.sql)). The database itself checks the TikTok format, platform, region, skill 1–10, reason length, and allows only one pending application per TikTok.
-- Visitors can only **submit**. Only emails listed in the `admins` table can read, accept, reject, add notes or delete.
+- Visitors can only **submit**. Only ForgeBase users listed in the `admins` table can read, accept, reject, add notes or delete.
 - Realtime is on, so new applications appear in Admin HQ within seconds.
 - Public sign-ups are off. Admin accounts are created in the ForgeBase dashboard.
 
 **Adding an admin**
-1. Create a user with email and password in ForgeBase → Zappy FC → **Auth → Users**.
-2. Add their email to the `admins` table with **Database** or the SQL editor:
+1. Create a user with email and password in ForgeBase → Zappy FC → **Auth → Users**, and copy their user **id**.
+2. Add them to the `admins` table with **Database** or the SQL editor:
    ```sql
-   INSERT INTO admins (email, name) VALUES ('them@example.com', 'Name');
+   INSERT INTO admins (user_id, name) VALUES ('<user id>', 'Name');
    ```
-   The name is what shows as "Accepted by …".
+3. They sign in at `/admin`. Someone who has a login but isn't in `admins` sees nothing.
+
+Allowed site addresses (CORS): `zappyfc.online`, `www.zappyfc.online`, `ahmedps520-svg.github.io`, `localhost:8765`.
 
 **Demo mode:** if `FORGEBASE_URL` or `FORGEBASE_ANON_KEY` in `js/config.js` is empty, the site runs offline in demo mode (password `zappy-demo`).
 
