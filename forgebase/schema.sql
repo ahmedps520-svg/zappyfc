@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS admins (
 --     update  [authenticated]        using + check: same admin expression
 --     delete  [authenticated]        using: same admin expression
 --   realtime ON for applications
---   project settings: production mode, CORS = http(s)://zappyfc.online, http(s)://www.zappyfc.online,
+--   project settings: production mode, CORS = http(s)://zappyfc.online, http(s)://www.zappyfc.online, https://ahmedps520-svg.github.io, http://localhost:8765
 --                     auth sign-ups OFF, magic links OFF, min password length 10
 --
 -- Add an admin: create their user in Auth → Users, copy its id, then
