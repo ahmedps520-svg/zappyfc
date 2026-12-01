@@ -32,7 +32,7 @@ Never put the `service_role` key in the site.
    ```
 3. They sign in at `/admin`. Someone who has a login but isn't in `admins` sees nothing.
 
-Allowed site addresses (CORS): `zappyfc.online`, `www.zappyfc.online`, `ahmedps520-svg.github.io`, `localhost:8765`.
+Allowed site addresses (CORS): `https://` and `http://` for `zappyfc.online` and `www.zappyfc.online`, plus `ahmedps520-svg.github.io` and `localhost:8765`. Drop the `http://` ones once GitHub Pages serves HTTPS ("Enforce HTTPS").
 
 **Demo mode:** if `FORGEBASE_URL` or `FORGEBASE_ANON_KEY` in `js/config.js` is empty, the site runs offline in demo mode (password `zappy-demo`).
 
